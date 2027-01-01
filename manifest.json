@@ -1,22 +1,16 @@
 {
-  "name": "طيور الزينة",
-  "short_name": "طيور الزينة",
-  "description": "تطبيق إدارة طيور الزينة",
-  "start_url": "./pro.html",
-  "scope": "./",
+  "name": "مربي الحسون والكناري Pro",
+  "short_name": "مربي الحسون",
+  "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#1e3a5f",
-  "theme_color": "#1e3a5f",
-  "lang": "ar",
-  "dir": "rtl",
+  "background_color": "#0a2e1a",
+  "theme_color": "#0a2e1a",
   "icons": [
     {
-      "src": "icon.png.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "icon2.jpg",
+      "sizes": "960x960",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
-
