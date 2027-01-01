@@ -1,0 +1,160 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐦 مربي الحسون والكناري PRO</title>
+<link rel="manifest" href="manifest.json">
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f8;
+margin:0;
+padding:15px;
+}
+
+header{
+background:#2e7d32;
+color:white;
+text-align:center;
+padding:20px;
+border-radius:12px;
+}
+
+.card{
+background:white;
+padding:18px;
+margin-top:15px;
+border-radius:12px;
+box-shadow:0 2px 6px #ccc;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.stat{
+background:#eef7ee;
+padding:18px;
+text-align:center;
+border-radius:10px;
+font-size:20px;
+font-weight:bold;
+}
+
+.menu{
+display:block;
+background:#2e7d32;
+color:white;
+text-decoration:none;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+text-align:center;
+font-weight:bold;
+}
+
+.number{
+font-size:28px;
+display:block;
+margin-bottom:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🐦 مربي الحسون والكناري PRO</h2>
+<p>لوحة التحكم الرئيسية</p>
+</header>
+
+<div class="card">
+
+<h3>📊 الإحصائيات</h3>
+
+<div class="stats">
+
+<div class="stat">
+<span class="number" id="birdsCount">0</span>
+🐦 طيور
+</div>
+
+<div class="stat">
+<span class="number" id="couplesCount">0</span>
+💑 أزواج
+</div>
+
+<div class="stat">
+<span class="number" id="eggsCount">0</span>
+🥚 بيض
+</div>
+
+<div class="stat">
+<span class="number" id="chicksCount">0</span>
+🐣 فراخ
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🐦 الأقسام</h3>
+
+<a class="menu" href="index.html">
+🐦 طيوري
+</a>
+
+<a class="menu" href="pairs.html">
+💑 الأزواج
+</a>
+
+<a class="menu" href="eggs.html">
+🥚 البيض والفقس
+</a>
+
+<a class="menu" href="chicks.html">
+🐣 الفراخ
+</a>
+
+</div>
+
+<script>
+
+function getNumber(key){
+return JSON.parse(localStorage.getItem(key) || "[]").length;
+}
+
+function updateStats(){
+
+document.getElementById("birdsCount").innerText =
+getNumber("birds");
+
+document.getElementById("couplesCount").innerText =
+getNumber("couples");
+
+document.getElementById("eggsCount").innerText =
+getNumber("eggs");
+
+document.getElementById("chicksCount").innerText =
+getNumber("chicks");
+
+}
+
+updateStats();
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("sw.js");
+}
+
+</script>
+
+</body>
+</html>
+```
