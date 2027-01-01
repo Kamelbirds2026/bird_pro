@@ -10,6 +10,7 @@
   "lang": "ar",
   "dir": "rtl",
   "icons": [
+    {"src": "./Messenger_creation_1602212231937131.jpeg", "sizes": "1024x1024", "type": "image/jpeg", "purpose": "any maskable"},
     {
       "src": "./ico.svg",
       "sizes": "any",
