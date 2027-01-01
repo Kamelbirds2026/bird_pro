@@ -1,4 +1,3 @@
-```javascript
 const CACHE_NAME = "bird-pro-v1";
 
 const FILES = [
@@ -28,4 +27,3 @@ self.addEventListener("fetch", event => {
     })
   );
 });
-```
