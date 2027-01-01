@@ -1,0 +1,257 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐦 طيوري</title>
+<link rel="manifest" href="manifest.json">
+
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0;padding:15px}
+header{background:#2e7d32;color:white;text-align:center;padding:15px;border-radius:10px}
+.card{background:white;padding:15px;margin-top:15px;border-radius:10px;box-shadow:0 2px 5px #ccc}
+input,select,button{width:100%;padding:10px;margin:5px 0;box-sizing:border-box}
+button{background:#2e7d32;color:white;border:none;border-radius:8px}
+.del{background:#c62828}
+.home{display:block;background:#176b3a;color:white;padding:14px;border-radius:10px;text-align:center;text-decoration:none;font-weight:bold;margin-top:15px}
+.bird{background:#eef7ee;padding:10px;margin:8px 0;border-radius:8px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🐦 طيوري</h2>
+</header>
+
+<a class="home" href="pro.html">🏠 الرئيسية</a>
+
+<div class="card">
+<h3>➕ إضافة طائر</h3>
+
+<input id="name" placeholder="اسم الطائر">
+
+<select id="type">
+<option>مقنين</option>
+<option>كناري</option>
+<option>حسون</option>
+<option>بادجي</option>
+</select>
+
+<select id="sex">
+<option>ذكر</option>
+<option>أنثى</option>
+</select>
+
+<input id="age" type="number" placeholder="العمر بالشهور">
+
+<button onclick="addBird()">إضافة الطائر</button>
+</div>
+
+<div class="card">
+<h3>🐦 قائمة الطيور</h3>
+<div id="birdsList"></div>
+</div>
+
+<div class="card">
+<h3>💑 تكوين كوبلة</h3>
+
+<select id="coupleMale"></select>
+<select id="coupleFemale"></select>
+
+<button onclick="addCouple()">تكوين كوبلة</button>
+
+<div id="couplesList"></div>
+</div>
+
+<div class="card">
+<h3>🥚 حساب الفقس</h3>
+
+<input id="eggDate" type="date">
+
+<button onclick="calculateHatch()">احسب</button>
+
+<p id="hatchResult"></p>
+</div>
+
+<script>
+
+let birdsData=JSON.parse(localStorage.getItem("birds"))||[];
+let couplesData=JSON.parse(localStorage.getItem("couples"))||[];
+
+function save(){
+
+localStorage.setItem("birds",JSON.stringify(birdsData));
+localStorage.setItem("couples",JSON.stringify(couplesData));
+
+}
+
+function addBird(){
+
+let name=document.getElementById("name").value.trim();
+let type=document.getElementById("type").value;
+let sex=document.getElementById("sex").value;
+let age=document.getElementById("age").value;
+
+if(name===""){
+
+alert("اكتب اسم الطائر أولا");
+
+return;
+
+}
+
+birdsData.push({
+
+name:name,
+type:type,
+sex:sex,
+age:age
+
+});
+
+save();
+
+document.getElementById("name").value="";
+document.getElementById("age").value="";
+
+render();
+
+alert("تمت إضافة الطائر 🐦");
+
+}
+
+function deleteBird(index){
+
+birdsData.splice(index,1);
+
+save();
+
+render();
+
+}
+
+function addCouple(){
+
+let male=document.getElementById("coupleMale").value;
+let female=document.getElementById("coupleFemale").value;
+
+if(!male||!female){
+
+alert("اختر الذكر والأنثى");
+
+return;
+
+}
+
+couplesData.push({
+
+male:male,
+female:female
+
+});
+
+save();
+
+render();
+
+}
+
+function deleteCouple(index){
+
+couplesData.splice(index,1);
+
+save();
+
+render();
+
+}
+
+function calculateHatch(){
+
+let d=document.getElementById("eggDate").value;
+
+if(!d){
+
+alert("اختر تاريخ وضع البيض");
+
+return;
+
+}
+
+let date=new Date(d);
+
+date.setDate(date.getDate()+13);
+
+document.getElementById("hatchResult").innerText=
+"🐣 تاريخ الفقس المتوقع: "+date.toLocaleDateString();
+
+}
+
+function render(){
+
+let html="";
+
+birdsData.forEach(function(b,i){
+
+html+="<div class='bird'>"+
+"<b>🐦 "+b.name+"</b><br>"+
+b.type+" - "+b.sex+" - "+b.age+" شهر<br>"+
+"<button class='del' onclick='deleteBird("+i+")'>حذف</button>"+
+"</div>";
+
+});
+
+document.getElementById("birdsList").innerHTML=
+html||"لا توجد طيور";
+
+let males="";
+let females="";
+
+birdsData.forEach(function(b){
+
+if(b.sex==="ذكر"){
+
+males+="<option>"+b.name+"</option>";
+
+}
+
+if(b.sex==="أنثى"){
+
+females+="<option>"+b.name+"</option>";
+
+}
+
+});
+
+document.getElementById("coupleMale").innerHTML=males;
+document.getElementById("coupleFemale").innerHTML=females;
+
+let ch="";
+
+couplesData.forEach(function(c,i){
+
+ch+="<div class='bird'>"+
+"💑 "+c.male+" + "+c.female+"<br>"+
+"<button class='del' onclick='deleteCouple("+i+")'>حذف</button>"+
+"</div>";
+
+});
+
+document.getElementById("couplesList").innerHTML=
+ch||"لا توجد كوبلات";
+
+}
+
+render();
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("sw.js");
+}
+
+</script>
+
+</body>
+</html>
+```
