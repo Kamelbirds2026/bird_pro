@@ -1,8 +1,8 @@
-```json
 {
   "name": "مربي الحسون والكناري PRO",
-  "short_name": "مربي الطيور",
-  "start_url": "pro.html",
+  "short_name": "طيوري",
+  "start_url": "./pro.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6f8",
   "theme_color": "#2e7d32",
@@ -10,4 +10,4 @@
   "lang": "ar",
   "dir": "rtl"
 }
-```
+
