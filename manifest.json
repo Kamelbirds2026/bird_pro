@@ -1,7 +1,7 @@
 {
   "name": "مربي الحسون والكناري Pro",
   "short_name": "مربي الحسون",
-  "id": "./pro.html",
+  "id": "./index.html",
   "start_url": "./pro.html",
   "scope": "./",
   "display": "standalone",
